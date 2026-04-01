@@ -1,0 +1,64 @@
+schema: spec-driven
+
+context: |
+  Language: Russian. All artifacts must be written in Russian.
+
+  Tech stack:
+    Backend: PHP ^8.3, Laravel 13
+    Frontend: Blade + Tailwind CSS 4 (vanilla, без JS-фреймворков)
+    Build: Vite 8
+
+  Database:
+    Engine: SQLite (по умолчанию из .env.example)
+    ORM: Eloquent
+    Migrations: стандартные (users, cache, jobs), seed-данных нет
+
+  API style: Web routes + Blade (только GET / — welcome page, api.php отсутствует)
+
+  Auth:
+    Driver: стандартный Laravel (без Sanctum/Passport/Breeze/Jetstream)
+    Guards: web (session)
+    Roles: N/A
+
+  Architecture:
+    Pattern: MVC (базовый Laravel scaffold, без дополнительных слоёв)
+    Controllers: только базовый Controller.php
+    Services / Actions / Repositories: отсутствуют
+    Notable packages: laravel/tinker, pestphp/pest, laravel/pint, laravel/pail, laravel/boost (dev)
+
+  Testing:
+    Framework: Pest 4
+    Types: Feature tests, Unit tests (только ExampleTest)
+
+  Queue / Cache:
+    Queue driver: database
+    Cache driver: database
+    Session driver: database
+
+  Models:
+    User — использует PHP 8 атрибуты (#[Fillable], #[Hidden]), HasFactory, Notifiable
+
+  Conventions:
+    - PHP 8 атрибуты вместо $fillable/$hidden массивов
+    - PHPDoc array shape type definitions
+    - Pint для форматирования (--dirty --format agent)
+
+rules:
+  proposal:
+    - Учитывать Laravel 13 конвенции (naming, структуру папок)
+    - Указывать нужны ли миграции и сидеры
+    - Отмечать если изменение затрагивает API-контракт
+    - Проект свежий — при добавлении нового функционала указывать все зависимости
+  specs:
+    - Формат Given/When/Then для всех сценариев
+    - Покрывать авторизацию (Policy/Gate) для каждого действия
+    - Указывать HTTP-метод и маршрут для API-эндпоинтов
+  design:
+    - Указывать какие модели/relations затрагиваются
+    - Описывать структуру миграций если нужны изменения БД
+    - Документировать queue jobs если есть async-логика
+  tasks:
+    - Максимум 2 часа на одну задачу
+    - Разделять: миграция -> модель -> сервис/action -> контроллер -> тест
+    - Включать Feature-тест (Pest) для каждого нового эндпоинта
+    - Запускать vendor/bin/pint --dirty --format agent после изменений PHP-файлов

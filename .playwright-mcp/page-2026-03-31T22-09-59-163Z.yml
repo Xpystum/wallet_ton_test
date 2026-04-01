@@ -1,0 +1,24 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e5]:
+      - link "Dashboard" [ref=e6] [cursor=pointer]:
+        - /url: /dashboard
+        - img [ref=e7]
+        - text: Dashboard
+      - link "Send" [ref=e9] [cursor=pointer]:
+        - /url: /send
+        - img [ref=e10]
+        - text: Send
+      - link "Receive" [ref=e12] [cursor=pointer]:
+        - /url: /receive
+        - img [ref=e13]
+        - text: Receive
+  - generic [ref=e16]:
+    - heading "Получить TON" [level=2] [ref=e17]
+    - generic [ref=e22]:
+      - paragraph [ref=e23]: Ваш адрес
+      - generic [ref=e25]: 0QC_mock_test_address_1234567890abcdef
+    - button "Копировать адрес" [ref=e26] [cursor=pointer]:
+      - generic [ref=e27]:
+        - img [ref=e28]
+        - text: Копировать адрес
